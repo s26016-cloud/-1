@@ -465,7 +465,7 @@
       </div>
       <div class="about-visual">
         <span class="placeholder">LUCY</span>
-        <img src="members/members.jpg" alt="LUCY 단체 사진" onerror="this.remove()">
+        <img src="https://oyxpzerkdzciueafvmqr.supabase.co/storage/v1/object/public/images/members.jpg" alt="LUCY 단체 사진" onerror="this.remove()">
       </div>
     </div>
   </div>
@@ -515,40 +515,40 @@
       <h2>음악</h2>
     </div>
     <div class="music-body" id="songGrid">
-      <div class="song-card" data-id="1" data-song="개화" data-yt="2-P-NIiLiQc">
+      <div class="song-card" data-id="1" data-song="개화" data-src="https://oyxpzerkdzciueafvmqr.supabase.co/storage/v1/object/public/music/01.mp3">
         <div class="play-icon">&#9654;</div>
         <div class="bar-wrap"><span></span><span></span><span></span><span></span><span></span></div>
         <h4>개화</h4>
         <span class="play-count">0</span>
       </div>
-      <div class="song-card" data-id="2" data-song="조깅" data-yt="dh684FWByO4">
+      <div class="song-card" data-id="2" data-song="조깅" data-src="https://oyxpzerkdzciueafvmqr.supabase.co/storage/v1/object/public/music/02.mp3">
         <div class="play-icon">&#9654;</div>
         <div class="bar-wrap"><span></span><span></span><span></span><span></span><span></span></div>
         <h4>조깅</h4>
         <span class="play-count">0</span>
       </div>
-      <div class="song-card" data-id="3" data-song="아니근데 진짜" data-yt="KcLQhPR-a2w">
+      <div class="song-card" data-id="3" data-song="아지랑이" data-src="https://oyxpzerkdzciueafvmqr.supabase.co/storage/v1/object/public/music/03.mp3">
         <div class="play-icon">&#9654;</div>
         <div class="bar-wrap"><span></span><span></span><span></span><span></span><span></span></div>
-        <h4>아니근데 진짜</h4>
+        <h4>아지랑이</h4>
         <span class="play-count">0</span>
       </div>
-      <div class="song-card" data-id="4" data-song="낙화" data-yt="pcxJMIVfyEg">
+      <div class="song-card" data-id="4" data-song="전체관람가" data-src="https://oyxpzerkdzciueafvmqr.supabase.co/storage/v1/object/public/music/04.mp3">
         <div class="play-icon">&#9654;</div>
         <div class="bar-wrap"><span></span><span></span><span></span><span></span><span></span></div>
-        <h4>낙화</h4>
+        <h4>전체관람가</h4>
         <span class="play-count">0</span>
       </div>
-      <div class="song-card" data-id="5" data-song="데굴데굴" data-yt="zak9lL2EHho">
+      <div class="song-card" data-id="5" data-song="뜨거" data-src="https://oyxpzerkdzciueafvmqr.supabase.co/storage/v1/object/public/music/05.mp3">
         <div class="play-icon">&#9654;</div>
         <div class="bar-wrap"><span></span><span></span><span></span><span></span><span></span></div>
-        <h4>데굴데굴</h4>
+        <h4>뜨거</h4>
         <span class="play-count">0</span>
       </div>
-      <div class="song-card" data-id="6" data-song="선잠" data-yt="7ljGIA-if7A">
+      <div class="song-card" data-id="6" data-song="히어로" data-src="https://oyxpzerkdzciueafvmqr.supabase.co/storage/v1/object/public/music/06.mp3">
         <div class="play-icon">&#9654;</div>
         <div class="bar-wrap"><span></span><span></span><span></span><span></span><span></span></div>
-        <h4>선잠</h4>
+        <h4>히어로</h4>
         <span class="play-count">0</span>
       </div>
     </div>
@@ -596,8 +596,11 @@
   <button onclick="closeMini()" style="background:none;border:none;color:var(--gray);cursor:pointer;font-size:13px;padding:0;white-space:nowrap">&larr; 닫기</button>
   <span id="miniTitle" style="color:var(--cream);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px"></span>
   <button id="miniPlayBtn" style="background:var(--sky);border:none;color:var(--navy);border-radius:8px;padding:6px 16px;cursor:pointer;font-size:14px;font-weight:700" onclick="toggleMiniPlay()">⏸</button>
+  <input id="seekBar" type="range" min="0" max="1" step="0.01" value="0" style="flex:1;max-width:120px;accent-color:var(--sky);height:4px;cursor:pointer">
+  <span id="timeDisplay" style="color:var(--gray);font-size:12px;min-width:60px">0:00</span>
+  <label style="color:var(--gray);font-size:11px;display:flex;align-items:center;gap:4px">🔊 <input id="volBar" type="range" min="0" max="1" step="0.05" value="0.8" style="width:60px;accent-color:var(--sky);height:4px;cursor:pointer"></label>
 </div>
-<div id="ytPlayer" style="opacity:0;position:fixed;bottom:50px;right:20px;width:200px;height:113px;z-index:9998;border-radius:8px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.4);transition:opacity .3s"></div>
+<audio id="audioPlayer" style="display:none"></audio>
 <script>
   const SB_URL = 'https://oyxpzerkdzciueafvmqr.supabase.co';
   const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im95eHB6ZXJrZHpjaXVlYWZ2bXFyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUxNzg4NzEsImV4cCI6MjEwMDc1NDg3MX0.dO1ascNytmWGyZgEiSKPTxnRDqqdEr6j2FTWDJsHLkY';
@@ -635,69 +638,75 @@
   }, { threshold: 0.15 });
 
   let currentCard = null;
-  let ytPlayer = null;
+  let playing = false;
+  const audio = document.getElementById('audioPlayer');
+  const seekBar = document.getElementById('seekBar');
+  const volBar = document.getElementById('volBar');
+  const timeDisplay = document.getElementById('timeDisplay');
+
+  audio.volume = volBar.value;
+  volBar.addEventListener('input', () => { audio.volume = volBar.value; });
+
+  audio.addEventListener('timeupdate', () => {
+    if (audio.duration) {
+      seekBar.max = audio.duration;
+      seekBar.value = audio.currentTime;
+      const m = Math.floor(audio.currentTime / 60);
+      const s = Math.floor(audio.currentTime % 60);
+      timeDisplay.textContent = m + ':' + (s < 10 ? '0' : '') + s;
+    }
+  });
+  audio.addEventListener('ended', () => {
+    if (currentCard) {
+      currentCard.classList.remove('playing');
+      currentCard.querySelector('.play-icon').innerHTML = '&#9654;';
+    }
+    currentCard = null;
+    playing = false;
+    hideMini();
+  });
+  seekBar.addEventListener('input', () => {
+    if (audio.duration) audio.currentTime = seekBar.value;
+  });
 
   function showMini(title) {
     document.getElementById('miniPlayer').style.display = 'flex';
     document.getElementById('miniTitle').textContent = title;
     document.getElementById('miniPlayBtn').textContent = '⏸';
-    document.getElementById('ytPlayer').style.opacity = '1';
   }
   function hideMini() {
     document.getElementById('miniPlayer').style.display = 'none';
     document.getElementById('miniPlayBtn').textContent = '▶';
-    document.getElementById('ytPlayer').style.opacity = '0';
+    timeDisplay.textContent = '0:00';
+    seekBar.value = 0;
   }
   window.toggleMiniPlay = function() {
-    if (!ytPlayer || !currentCard) return;
-    if (ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) {
-      ytPlayer.pauseVideo();
+    if (!currentCard) return;
+    if (playing) {
+      audio.pause();
       document.getElementById('miniPlayBtn').textContent = '▶';
       currentCard.querySelector('.play-icon').innerHTML = '&#9654;';
+      playing = false;
     } else {
-      ytPlayer.playVideo();
+      audio.play();
       document.getElementById('miniPlayBtn').textContent = '⏸';
       currentCard.querySelector('.play-icon').innerHTML = '&#9646;&#9646;';
+      playing = true;
     }
   };
   window.closeMini = function() {
-    if (ytPlayer) ytPlayer.stopVideo();
+    audio.pause();
+    audio.currentTime = 0;
     if (currentCard) { currentCard.classList.remove('playing'); currentCard.querySelector('.play-icon').innerHTML = '&#9654;'; }
     currentCard = null;
+    playing = false;
     hideMini();
   };
-
-  function onYouTubeIframeAPIReady() {
-    try {
-      ytPlayer = new YT.Player('ytPlayer', {
-        height: 113, width: 200,
-        playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, modestbranding: 1, iv_load_policy: 3, rel: 0 },
-        events: {
-          onReady: () => console.log('YT ready'),
-          onStateChange: e => {
-            if (e.data === YT.PlayerState.ENDED && currentCard) {
-              currentCard.classList.remove('playing');
-              currentCard.querySelector('.play-icon').innerHTML = '&#9654;';
-              hideMini();
-            }
-            if (e.data === YT.PlayerState.PLAYING && currentCard) {
-              currentCard.querySelector('.play-icon').innerHTML = '&#9646;&#9646;';
-              document.getElementById('miniPlayBtn').textContent = '⏸';
-            }
-            if (e.data === YT.PlayerState.PAUSED) {
-              document.getElementById('miniPlayBtn').textContent = '▶';
-            }
-          },
-          onError: () => { if (currentCard) { currentCard.classList.remove('playing'); currentCard.querySelector('.play-icon').innerHTML = '&#9654;'; hideMini(); } }
-        }
-      });
-    } catch(e) { console.log('YT init error', e); }
-  }
 
   document.querySelectorAll('.song-card').forEach(card => {
     const icon = card.querySelector('.play-icon');
     const countEl = card.querySelector('.play-count');
-    const songId = card.dataset.id;
+    const songId = Number(card.dataset.id);
     const title = card.dataset.song || '';
 
     card.addEventListener('click', async () => {
@@ -705,35 +714,23 @@
         currentCard.classList.remove('playing');
         currentCard.querySelector('.play-icon').innerHTML = '&#9654;';
       }
-      if (ytPlayer && ytPlayer.loadVideoById) {
-        if (currentCard === card && ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) {
-          ytPlayer.pauseVideo();
-          card.classList.remove('playing');
-          icon.innerHTML = '&#9654;';
-          return;
-        }
-        card.classList.add('playing');
-        currentCard = card;
-        showMini(title);
-        ytPlayer.loadVideoById(card.dataset.yt);
-
-        const data = await sbRpc('increment_play_count', { song_id: songId });
-        if (data != null) countEl.textContent = data;
-      } else {
-        card.classList.add('playing');
-        icon.innerHTML = '⏳';
-        currentCard = card;
-        const wait = setInterval(() => {
-          if (ytPlayer && ytPlayer.loadVideoById) {
-            clearInterval(wait);
-            if (card === currentCard) {
-              showMini(title);
-              ytPlayer.loadVideoById(card.dataset.yt);
-              sbRpc('increment_play_count', { song_id: songId }).then(d => { if (d != null) countEl.textContent = d; });
-            }
-          }
-        }, 300);
+      if (currentCard === card && playing) {
+        audio.pause();
+        card.classList.remove('playing');
+        icon.innerHTML = '&#9654;';
+        document.getElementById('miniPlayBtn').textContent = '▶';
+        playing = false;
+        return;
       }
+      card.classList.add('playing');
+      currentCard = card;
+      playing = true;
+      showMini(title);
+      audio.src = card.dataset.src;
+      audio.play();
+
+      const data = await sbRpc('increment_play_count', { song_id: songId });
+      if (data != null) countEl.textContent = data;
     });
   });
 
@@ -746,7 +743,6 @@
 
   loadPlayCounts();
 </script>
-<script src="https://www.youtube.com/iframe_api"></script>
 <script src="https://cdn.jsdelivr.net/npm/tsparticles@3/tsparticles.bundle.min.js"></script>
 <script>
 (async () => {
