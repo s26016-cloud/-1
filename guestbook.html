@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>방명록 - LUCY</title>
+<style>
+  :root {
+    --sky: #7ec8ff;
+    --sky-deep: #4aa8e0;
+    --navy: #1e3a5f;
+    --cream: #fffdf7;
+    --gray: #5a6b7b;
+    --red: #e74c3c;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    line-height: 1.7;
+  }
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 32px;
+    background: var(--navy);
+    color: var(--cream);
+  }
+  .top-bar .logo { font-weight: 800; font-size: 20px; letter-spacing: 2px; color: var(--sky); }
+  .top-bar a {
+    color: rgba(255,253,247,0.7);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color .25s;
+  }
+  .top-bar a:hover { color: var(--sky); }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 40px 32px; }
+  h1 { font-size: 32px; font-weight: 800; margin-bottom: 8px; }
+  .sub { color: var(--gray); font-size: 15px; margin-bottom: 32px; }
+
+  .write-box {
+    background: white;
+    border: 1px solid rgba(126,200,255,0.2);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 32px;
+  }
+  .write-box input, .write-box textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid rgba(126,200,255,0.3);
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border .25s;
+  }
+  .write-box input:focus, .write-box textarea:focus { border-color: var(--sky-deep); }
+  .write-box input { margin-bottom: 12px; }
+  .write-box textarea { height: 80px; resize: vertical; margin-bottom: 12px; }
+  .write-box button {
+    padding: 10px 28px;
+    background: var(--navy);
+    color: var(--cream);
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .25s;
+  }
+  .write-box button:hover { background: var(--sky-deep); }
+  .write-box button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .entry {
+    background: white;
+    border: 1px solid rgba(126,200,255,0.15);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 14px;
+    transition: box-shadow .2s;
+  }
+  .entry:hover { box-shadow: 0 4px 16px rgba(74,168,224,0.1); }
+  .entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .entry-head .name { font-weight: 700; color: var(--sky-deep); font-size: 15px; }
+  .entry-head .time { font-size: 12px; color: var(--gray); }
+  .entry-body { font-size: 14px; color: var(--navy); line-height: 1.6; }
+  .entry-actions { margin-top: 10px; display: flex; gap: 8px; }
+  .entry-actions button {
+    padding: 4px 14px;
+    border: 1px solid rgba(126,200,255,0.3);
+    border-radius: 8px;
+    background: none;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .entry-actions .edit-btn { color: var(--sky-deep); }
+  .entry-actions .edit-btn:hover { background: var(--sky-deep); color: white; }
+  .entry-actions .del-btn { color: var(--red); }
+  .entry-actions .del-btn:hover { background: var(--red); color: white; }
+  .entry-actions .save-btn { color: #2ecc71; border-color: #2ecc71; }
+  .entry-actions .save-btn:hover { background: #2ecc71; color: white; }
+  .entry-actions .cancel-btn { color: var(--gray); }
+  .entry-actions .cancel-btn:hover { background: var(--gray); color: white; }
+
+  .edit-input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--sky-deep);
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+  }
+  .empty { text-align: center; color: var(--gray); padding: 60px 0; font-size: 15px; }
+  .loading { text-align: center; color: var(--gray); padding: 40px 0; }
+  @media (max-width: 480px) {
+    .container { padding: 20px 16px; }
+    .top-bar { padding: 12px 16px; }
+    .write-box { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="logo">LUCY</div>
+  <a href="index.html">&larr; 홍보 사이트로</a>
+</div>
+
+<div class="container">
+  <h1>📖 방명록</h1>
+  <p class="sub">LUCY를 위한 따뜻한 메시지를 남겨주세요.</p>
+
+  <div class="write-box">
+    <input type="text" id="writerName" placeholder="이름" maxlength="20">
+    <textarea id="writerMsg" placeholder="메시지를 입력하세요..." maxlength="500"></textarea>
+    <button id="submitBtn" onclick="submitEntry()">남기기</button>
+  </div>
+
+  <div id="list"></div>
+</div>
+
+<script>
+  const SB_URL = 'https://oyxpzerkdzciueafvmqr.supabase.co';
+  const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im95eHB6ZXJrZHpjaXVlYWZ2bXFyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUxNzg4NzEsImV4cCI6MjEwMDc1NDg3MX0.dO1ascNytmWGyZgEiSKPTxnRDqqdEr6j2FTWDJsHLkY';
+  const H = { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'Content-Type': 'application/json' };
+
+  async function api(method, path, body) {
+    const opt = { method, headers: H };
+    if (body) { opt.body = JSON.stringify(body); opt.headers['Prefer'] = 'return=representation'; }
+    try {
+      const r = await fetch(`${SB_URL}/rest/v1/${path}`, opt);
+      if (method === 'DELETE') return true;
+      const txt = await r.text();
+      return txt ? JSON.parse(txt) : null;
+    } catch(e) { console.error(e); return null; }
+  }
+
+  async function load() {
+    const data = await api('GET', 'guestbook?select=*&order=created_at.desc');
+    const el = document.getElementById('list');
+    if (!data || data.length === 0) {
+      el.innerHTML = '<div class="empty">아직 방명록이 없습니다.<br>첫 메시지를 남겨보세요!</div>';
+      return;
+    }
+    el.innerHTML = data.map(e => `
+      <div class="entry" data-id="${e.id}">
+        <div class="entry-head">
+          <span class="name">${esc(e.name)}</span>
+          <span class="time">${new Date(e.created_at).toLocaleString('ko-KR')}</span>
+        </div>
+        <div class="entry-body">
+          <span class="msg-text">${esc(e.message)}</span>
+        </div>
+        <div class="entry-actions">
+          <button class="edit-btn" onclick="editEntry(${e.id})">수정</button>
+          <button class="del-btn" onclick="delEntry(${e.id})">삭제</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function esc(s) {
+    const d = document.createElement('div');
+    d.textContent = s;
+    return d.innerHTML;
+  }
+
+  async function submitEntry() {
+    const name = document.getElementById('writerName').value.trim();
+    const msg = document.getElementById('writerMsg').value.trim();
+    if (!name || !msg) return;
+    document.getElementById('submitBtn').disabled = true;
+    await api('POST', 'guestbook', { name, message: msg });
+    document.getElementById('writerName').value = '';
+    document.getElementById('writerMsg').value = '';
+    document.getElementById('submitBtn').disabled = false;
+    load();
+  }
+
+  async function delEntry(id) {
+    if (!confirm('정말 삭제하시겠습니까?')) return;
+    await api('DELETE', `guestbook?id=eq.${id}`);
+    load();
+  }
+
+  function editEntry(id) {
+    const entry = document.querySelector(`.entry[data-id="${id}"]`);
+    const textEl = entry.querySelector('.msg-text');
+    const cur = textEl.textContent;
+    textEl.innerHTML = `<textarea class="edit-input" id="editInput_${id}">${esc(cur)}</textarea>`;
+    entry.querySelector('.entry-actions').innerHTML = `
+      <button class="save-btn" onclick="saveEdit(${id})">저장</button>
+      <button class="cancel-btn" onclick="load()">취소</button>
+    `;
+  }
+
+  async function saveEdit(id) {
+    const val = document.getElementById(`editInput_${id}`).value.trim();
+    if (!val) return;
+    await api('PATCH', `guestbook?id=eq.${id}`, { message: val });
+    load();
+  }
+
+  document.getElementById('writerName').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('writerMsg').focus(); });
+  load();
+</script>
+</body>
+</html>

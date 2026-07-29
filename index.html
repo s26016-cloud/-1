@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUCY — 청량한 사운드, 따뜻한 감성</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #7ec8ff;
+    --sky-deep: #4aa8e0;
+    --navy: #1e3a5f;
+    --cream: #fffdf7;
+    --warm: #ffb86b;
+    --gray: #5a6b7b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: var(--navy);
+    background: var(--cream);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3, h4, .logo, .hero h1, .sec-head h2 { font-family: "Gowun Dodum", sans-serif; }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 48px;
+    background: rgba(255,253,247,0.85);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    border-bottom: 1px solid rgba(126,200,255,0.2);
+  }
+  nav .logo {
+    font-weight: 800;
+    font-size: 24px;
+    letter-spacing: 2px;
+    color: var(--sky-deep);
+  }
+  nav ul { display: flex; gap: 32px; list-style: none; }
+  nav ul a {
+    font-size: 15px;
+    font-weight: 500;
+    transition: color .25s;
+  }
+  nav ul a:hover { color: var(--sky-deep); }
+  .menu-btn { display: none; font-size: 24px; background: none; border: none; cursor: pointer; color: var(--navy); }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(126,200,255,0.35), transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(255,184,107,0.25), transparent 50%),
+      linear-gradient(180deg, #eaf6ff 0%, var(--cream) 100%);
+    position: relative;
+  }
+  .hero .badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border: 1px solid var(--sky-deep);
+    border-radius: 30px;
+    font-size: 13px;
+    color: var(--sky-deep);
+    margin-bottom: 28px;
+    letter-spacing: 1px;
+  }
+  .hero h1 {
+    font-size: clamp(48px, 9vw, 120px);
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+  .hero h1 span {
+    color: var(--sky-deep);
+    display: inline-block;
+    animation: glowC 3s ease-in-out infinite;
+  }
+  @keyframes glowC {
+    0%,100% { text-shadow: 0 0 0 transparent; }
+    50% { text-shadow: 0 0 30px rgba(74,168,224,0.4), 0 0 60px rgba(74,168,224,0.15); }
+  }
+  .hero .tagline {
+    font-size: clamp(16px, 2.2vw, 22px);
+    color: var(--gray);
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+  .hero .quote {
+    font-size: clamp(18px, 2.5vw, 26px);
+    font-weight: 600;
+    color: var(--navy);
+    max-width: 720px;
+    margin-bottom: 48px;
+  }
+  .cta {
+    display: inline-block;
+    padding: 14px 38px;
+    background: var(--navy);
+    color: var(--cream);
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all .3s;
+  }
+  .cta:hover { background: var(--sky-deep); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(74,168,224,0.4); }
+  .scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 24px;
+    color: var(--sky-deep);
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(10px)} }
+
+  /* ===== SECTION COMMON ===== */
+  section { padding: 100px 24px; }
+  .container { max-width: 1080px; margin: 0 auto; }
+  .sec-head { text-align: center; margin-bottom: 60px; }
+  .sec-head .label {
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: var(--sky-deep);
+    font-weight: 600;
+  }
+  .sec-head h2 {
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 800;
+    margin-top: 8px;
+  }
+
+  /* ===== ABOUT ===== */
+  #about { background: var(--cream); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .about-text p { font-size: 17px; color: var(--gray); margin-bottom: 20px; }
+  .about-text p strong { color: var(--navy); }
+  .about-visual {
+    aspect-ratio: 1;
+    border-radius: 24px;
+    background: linear-gradient(135deg, var(--sky), var(--sky-deep));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-visual img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .about-visual .placeholder {
+    font-size: 120px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 6px;
+    position: absolute;
+  }
+  .feature-tags { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+  .feature-tags span {
+    padding: 8px 18px;
+    background: #eaf6ff;
+    color: var(--sky-deep);
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* ===== MEMBERS ===== */
+  #members { background: #f4faff; }
+  .members-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .member-link { display: block; text-decoration: none; color: inherit; }
+  .member-card {
+    background: white;
+    border-radius: 20px;
+    padding: 28px 20px;
+    text-align: center;
+    transition: transform .3s, box-shadow .3s;
+    border: 1px solid rgba(126,200,255,0.15);
+  }
+  .member-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(74,168,224,0.15); }
+  .member-card .dot {
+    width: 14px; height: 14px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+  }
+  .members-grid > a:nth-child(1) .dot { background: linear-gradient(135deg, #ffb86b, #ff8c42); }
+  .members-grid > a:nth-child(2) .dot { background: linear-gradient(135deg, var(--sky), var(--sky-deep)); }
+  .members-grid > a:nth-child(3) .dot { background: linear-gradient(135deg, #a8e6cf, #56c596); }
+  .members-grid > a:nth-child(4) .dot { background: linear-gradient(135deg, #c9a0ff, #8b5cf6); }
+  .member-card h3 { font-size: 19px; margin-bottom: 2px; }
+  .member-card .role { font-size: 14px; color: var(--sky-deep); font-weight: 600; }
+  .member-card .instrument { font-size: 28px; margin-bottom: 10px; }
+
+  /* ===== MUSIC ===== */
+  #music { background: var(--navy); color: var(--cream); }
+  .music-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .music-head { text-align: center; margin-bottom: 40px; }
+  .music-head .label {
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: var(--sky);
+    font-weight: 700;
+  }
+  .music-head h2 {
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 800;
+    margin-top: 8px;
+    color: var(--cream);
+  }
+  .music-body {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .song-card {
+    aspect-ratio: 1;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(126,200,255,0.15);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all .3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .song-card:hover {
+    background: rgba(255,255,255,0.12);
+    border-color: var(--sky);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+  }
+  .song-card.playing {
+    box-shadow: 0 0 24px rgba(126,200,255,0.25), 0 0 60px rgba(126,200,255,0.1);
+  }
+  .song-card .play-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 2px solid var(--sky);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: var(--sky);
+    transition: all .3s;
+  }
+  .song-card:hover .play-icon {
+    background: var(--sky);
+    color: var(--navy);
+  }
+  .song-card h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--cream);
+  }
+  .song-card .play-count {
+    font-size: 12px;
+    color: rgba(255,253,247,0.5);
+    letter-spacing: 1px;
+  }
+  .song-card.playing .play-icon {
+    background: var(--warm);
+    border-color: var(--warm);
+    color: var(--navy);
+  }
+  .song-card .bar-wrap {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 24px;
+  }
+  .song-card .bar-wrap span {
+    width: 3px;
+    background: var(--sky);
+    border-radius: 2px;
+    animation: none;
+  }
+  .song-card.playing .bar-wrap span {
+    animation: miniBar .6s ease-in-out infinite;
+  }
+  .song-card.playing .bar-wrap span:nth-child(1){animation-delay:0s}
+  .song-card.playing .bar-wrap span:nth-child(2){animation-delay:.1s;height:80%}
+  .song-card.playing .bar-wrap span:nth-child(3){animation-delay:.2s;height:40%}
+  .song-card.playing .bar-wrap span:nth-child(4){animation-delay:.3s;height:100%}
+  .song-card.playing .bar-wrap span:nth-child(5){animation-delay:.4s;height:60%}
+  @keyframes miniBar { 0%,100%{height:20%} 50%{height:100%} }
+
+  /* ===== ACTIVITY ===== */
+  #activity { background: var(--cream); }
+  .activity-list {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 24px;
+  }
+  .activity-card {
+    padding: 40px 28px;
+    border-radius: 20px;
+    background: white;
+    border: 1px solid rgba(126,200,255,0.2);
+    transition: transform .3s, box-shadow .3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .activity-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--sky);
+    opacity: 0.5;
+    transition: opacity .3s;
+  }
+  .activity-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(74,168,224,0.12); }
+  .activity-card:hover::before { opacity: 1; }
+  .activity-card .icon { font-size: 40px; margin-bottom: 16px; }
+  .activity-card h3 { font-size: 20px; margin-bottom: 10px; }
+  .activity-card p { font-size: 15px; color: var(--gray); }
+
+  /* ===== SLOGAN / CTA FOOTER ===== */
+  .slogan-section {
+    padding: 120px 24px;
+    text-align: center;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(126,200,255,0.3), transparent 60%),
+      linear-gradient(180deg, var(--cream), #eaf6ff);
+  }
+  .slogan-section .s1 {
+    font-size: clamp(22px, 3.5vw, 36px);
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: var(--navy);
+  }
+  .slogan-section .s2 {
+    font-size: clamp(18px, 2.8vw, 28px);
+    font-weight: 500;
+    color: var(--sky-deep);
+    margin-bottom: 50px;
+  }
+  footer {
+    background: var(--navy);
+    color: rgba(255,253,247,0.6);
+    text-align: center;
+    padding: 40px 24px;
+    font-size: 14px;
+  }
+  footer a { color: var(--sky); }
+  footer .credit { margin-top: 8px; font-size: 12px; opacity: 0.7; }
+  .guestbook-btn {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 8px 24px;
+    border: 1px solid rgba(255,253,247,0.3);
+    border-radius: 30px;
+    color: rgba(255,253,247,0.7);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all .3s;
+    background: none;
+  }
+  .guestbook-btn:hover {
+    background: var(--sky);
+    border-color: var(--sky);
+    color: var(--navy);
+  }
+
+  #tsparticles {
+    position: fixed; inset: 0; z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    nav ul { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: var(--cream); padding: 20px; gap: 16px; border-bottom: 1px solid rgba(126,200,255,0.2); }
+    nav ul.open { display: flex; }
+    .menu-btn { display: block; }
+    .about-grid { grid-template-columns: 1fr; }
+    .music-body { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .members-grid { grid-template-columns: repeat(2, 1fr); }
+    .activity-list { grid-template-columns: 1fr; }
+    section { padding: 70px 20px; }
+  }
+</style>
+</head>
+<body>
+<div id="tsparticles"></div>
+
+<nav>
+  <div class="logo">LUCY</div>
+  <ul id="menu">
+    <li><a href="#about">소개</a></li>
+    <li><a href="#members">멤버</a></li>
+    <li><a href="#music">음악</a></li>
+    <li><a href="#activity">활동</a></li>
+  </ul>
+  <button class="menu-btn" id="menuBtn">&#9776;</button>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <span class="badge">SINCE 2020 · 4 PIECE BAND</span>
+  <h1>LU<span>C</span>Y</h1>
+  <p class="tagline">바이올린 사운드로 빚어낸 청량한 감성</p>
+  <p class="quote">"청춘의 순간을 음악으로 담아내는 밴드, LUCY."</p>
+  <a href="#about" class="cta">LUCY 만나보기</a>
+  <div class="scroll-hint">&#8964;</div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="sec-head">
+      <span class="label">ABOUT</span>
+      <h2>LUCY 소개</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>LUCY는 <strong>2020년 데뷔한 4인조 밴드</strong>로, 신예찬·최상엽·조원상·신광일로 구성되어 있다.</p>
+        <p>멤버들이 직접 <strong>작사, 작곡, 프로듀싱</strong>에 참여하며 LUCY만의 음악적 색깔을 만들어가고 있다.</p>
+        <p>특히 <strong>바이올린을 활용한 독특한 밴드 사운드</strong>와 청량한 분위기가 LUCY의 대표적인 특징이다.</p>
+        <div class="feature-tags">
+          <span>#바이올린밴드</span>
+          <span>#청량</span>
+          <span>#자작곡</span>
+          <span>#감성</span>
+        </div>
+      </div>
+      <div class="about-visual">
+        <span class="placeholder">LUCY</span>
+        <img src="members/members.jpg" alt="LUCY 단체 사진" onerror="this.remove()">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERS -->
+<section id="members">
+  <div class="container">
+    <div class="sec-head">
+      <span class="label">MEMBERS</span>
+      <h2>멤버</h2>
+    </div>
+    <div class="members-grid">
+      <a href="https://namu.wiki/w/%EC%8B%A0%EC%98%88%EC%B0%AC" target="_blank" class="member-link"><div class="member-card">
+        <div class="dot"></div>
+        <div class="instrument">🎻</div>
+        <h3>신예찬</h3>
+        <p class="role">리더 · 바이올린</p>
+      </div></a>
+      <a href="https://namu.wiki/w/%EC%B5%9C%EC%83%81%EC%97%BD" target="_blank" class="member-link"><div class="member-card">
+        <div class="dot"></div>
+        <div class="instrument">🎤</div>
+        <h3>최상엽</h3>
+        <p class="role">보컬 · 기타</p>
+      </div></a>
+      <a href="https://namu.wiki/w/%EC%A1%B0%EC%9B%90%EC%83%81" target="_blank" class="member-link"><div class="member-card">
+        <div class="dot"></div>
+        <div class="instrument">🎸</div>
+        <h3>조원상</h3>
+        <p class="role">프로듀싱 · 베이스</p>
+      </div></a>
+      <a href="https://namu.wiki/w/%EC%8B%A0%EA%B4%91%EC%9D%BC" target="_blank" class="member-link"><div class="member-card">
+        <div class="dot"></div>
+        <div class="instrument">🥁</div>
+        <h3>신광일</h3>
+        <p class="role">보컬 · 드럼</p>
+      </div></a>
+    </div>
+  </div>
+</section>
+
+<!-- MUSIC -->
+<section id="music">
+  <div class="music-wrap">
+    <div class="music-head">
+      <span class="label">MUSIC</span>
+      <h2>음악</h2>
+    </div>
+    <div class="music-body" id="songGrid">
+      <div class="song-card" data-id="1" data-song="개화" data-yt="2-P-NIiLiQc">
+        <div class="play-icon">&#9654;</div>
+        <div class="bar-wrap"><span></span><span></span><span></span><span></span><span></span></div>
+        <h4>개화</h4>
+        <span class="play-count">0</span>
+      </div>
+      <div class="song-card" data-id="2" data-song="조깅" data-yt="dh684FWByO4">
+        <div class="play-icon">&#9654;</div>
+        <div class="bar-wrap"><span></span><span></span><span></span><span></span><span></span></div>
+        <h4>조깅</h4>
+        <span class="play-count">0</span>
+      </div>
+      <div class="song-card" data-id="3" data-song="아니근데 진짜" data-yt="KcLQhPR-a2w">
+        <div class="play-icon">&#9654;</div>
+        <div class="bar-wrap"><span></span><span></span><span></span><span></span><span></span></div>
+        <h4>아니근데 진짜</h4>
+        <span class="play-count">0</span>
+      </div>
+      <div class="song-card" data-id="4" data-song="낙화" data-yt="pcxJMIVfyEg">
+        <div class="play-icon">&#9654;</div>
+        <div class="bar-wrap"><span></span><span></span><span></span><span></span><span></span></div>
+        <h4>낙화</h4>
+        <span class="play-count">0</span>
+      </div>
+      <div class="song-card" data-id="5" data-song="데굴데굴" data-yt="zak9lL2EHho">
+        <div class="play-icon">&#9654;</div>
+        <div class="bar-wrap"><span></span><span></span><span></span><span></span><span></span></div>
+        <h4>데굴데굴</h4>
+        <span class="play-count">0</span>
+      </div>
+      <div class="song-card" data-id="6" data-song="선잠" data-yt="7ljGIA-if7A">
+        <div class="play-icon">&#9654;</div>
+        <div class="bar-wrap"><span></span><span></span><span></span><span></span><span></span></div>
+        <h4>선잠</h4>
+        <span class="play-count">0</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITY -->
+<section id="activity">
+  <div class="container">
+    <div class="sec-head">
+      <span class="label">ACTIVITY</span>
+      <h2>활동</h2>
+    </div>
+    <div class="activity-list">
+      <div class="activity-card">
+        <div class="icon">🎤</div>
+        <h3>음악 페스티벌</h3>
+        <p>국내 주요 음악 페스티벌에서 무대에 올랐다.</p>
+      </div>
+      <div class="activity-card">
+        <div class="icon">🎸</div>
+        <h3>단독 콘서트</h3>
+        <p>단독 콘서트를 통해 팬들과 깊이 있는 시간을 함께한다.</p>
+      </div>
+      <div class="activity-card">
+        <div class="icon">🌏</div>
+        <h3>월드투어</h3>
+        <p>월드투어를 통해 국내외 팬들을 만나며 활동을 이어가고 있다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLOGAN -->
+<section class="slogan-section">
+  <p class="s1">"청량한 사운드와 따뜻한 감성,<br>LUCY만의 음악을 만나보세요."</p>
+</section>
+
+<footer>
+  <p>LUCY &copy; 2020 — 청춘의 순간을 음악으로 담아내는 밴드</p>
+  <a href="guestbook.html" class="guestbook-btn">📖 방명록</a>
+</footer>
+
+<div id="miniPlayer" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:9999;background:var(--navy);padding:10px 20px;align-items:center;gap:14px;border-top:2px solid var(--sky);font-size:14px;box-shadow:0 -2px 12px rgba(0,0,0,0.2)">
+  <button onclick="closeMini()" style="background:none;border:none;color:var(--gray);cursor:pointer;font-size:13px;padding:0;white-space:nowrap">&larr; 닫기</button>
+  <span id="miniTitle" style="color:var(--cream);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px"></span>
+  <button id="miniPlayBtn" style="background:var(--sky);border:none;color:var(--navy);border-radius:8px;padding:6px 16px;cursor:pointer;font-size:14px;font-weight:700" onclick="toggleMiniPlay()">⏸</button>
+</div>
+<div id="ytPlayer" style="opacity:0;position:fixed;bottom:50px;right:20px;width:200px;height:113px;z-index:9998;border-radius:8px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.4);transition:opacity .3s"></div>
+<script>
+  const SB_URL = 'https://oyxpzerkdzciueafvmqr.supabase.co';
+  const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im95eHB6ZXJrZHpjaXVlYWZ2bXFyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUxNzg4NzEsImV4cCI6MjEwMDc1NDg3MX0.dO1ascNytmWGyZgEiSKPTxnRDqqdEr6j2FTWDJsHLkY';
+  const SB_HEADERS = { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'Content-Type': 'application/json' };
+
+  async function sbGet(table) {
+    try { const r = await fetch(`${SB_URL}/rest/v1/${table}`, { headers: SB_HEADERS }); return r.json(); } catch(e) { return []; }
+  }
+  async function sbRpc(fn, params) {
+    try { const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, { method: 'POST', headers: SB_HEADERS, body: JSON.stringify(params) }); return r.json(); } catch(e) { return null; }
+  }
+
+  async function loadPlayCounts() {
+    const data = await sbGet('songs?select=id,play_count');
+    if (data) {
+      data.forEach(song => {
+        const card = document.querySelector(`.song-card[data-id="${song.id}"]`);
+        if (card) card.querySelector('.play-count').textContent = song.play_count;
+      });
+    }
+  }
+
+  const btn = document.getElementById('menuBtn');
+  const menu = document.getElementById('menu');
+  btn.addEventListener('click', () => menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = 1;
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.15 });
+
+  let currentCard = null;
+  let ytPlayer = null;
+
+  function showMini(title) {
+    document.getElementById('miniPlayer').style.display = 'flex';
+    document.getElementById('miniTitle').textContent = title;
+    document.getElementById('miniPlayBtn').textContent = '⏸';
+    document.getElementById('ytPlayer').style.opacity = '1';
+  }
+  function hideMini() {
+    document.getElementById('miniPlayer').style.display = 'none';
+    document.getElementById('miniPlayBtn').textContent = '▶';
+    document.getElementById('ytPlayer').style.opacity = '0';
+  }
+  window.toggleMiniPlay = function() {
+    if (!ytPlayer || !currentCard) return;
+    if (ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) {
+      ytPlayer.pauseVideo();
+      document.getElementById('miniPlayBtn').textContent = '▶';
+      currentCard.querySelector('.play-icon').innerHTML = '&#9654;';
+    } else {
+      ytPlayer.playVideo();
+      document.getElementById('miniPlayBtn').textContent = '⏸';
+      currentCard.querySelector('.play-icon').innerHTML = '&#9646;&#9646;';
+    }
+  };
+  window.closeMini = function() {
+    if (ytPlayer) ytPlayer.stopVideo();
+    if (currentCard) { currentCard.classList.remove('playing'); currentCard.querySelector('.play-icon').innerHTML = '&#9654;'; }
+    currentCard = null;
+    hideMini();
+  };
+
+  function onYouTubeIframeAPIReady() {
+    try {
+      ytPlayer = new YT.Player('ytPlayer', {
+        height: 113, width: 200,
+        playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, modestbranding: 1, iv_load_policy: 3, rel: 0 },
+        events: {
+          onReady: () => console.log('YT ready'),
+          onStateChange: e => {
+            if (e.data === YT.PlayerState.ENDED && currentCard) {
+              currentCard.classList.remove('playing');
+              currentCard.querySelector('.play-icon').innerHTML = '&#9654;';
+              hideMini();
+            }
+            if (e.data === YT.PlayerState.PLAYING && currentCard) {
+              currentCard.querySelector('.play-icon').innerHTML = '&#9646;&#9646;';
+              document.getElementById('miniPlayBtn').textContent = '⏸';
+            }
+            if (e.data === YT.PlayerState.PAUSED) {
+              document.getElementById('miniPlayBtn').textContent = '▶';
+            }
+          },
+          onError: () => { if (currentCard) { currentCard.classList.remove('playing'); currentCard.querySelector('.play-icon').innerHTML = '&#9654;'; hideMini(); } }
+        }
+      });
+    } catch(e) { console.log('YT init error', e); }
+  }
+
+  document.querySelectorAll('.song-card').forEach(card => {
+    const icon = card.querySelector('.play-icon');
+    const countEl = card.querySelector('.play-count');
+    const songId = card.dataset.id;
+    const title = card.dataset.song || '';
+
+    card.addEventListener('click', async () => {
+      if (currentCard && currentCard !== card) {
+        currentCard.classList.remove('playing');
+        currentCard.querySelector('.play-icon').innerHTML = '&#9654;';
+      }
+      if (ytPlayer && ytPlayer.loadVideoById) {
+        if (currentCard === card && ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) {
+          ytPlayer.pauseVideo();
+          card.classList.remove('playing');
+          icon.innerHTML = '&#9654;';
+          return;
+        }
+        card.classList.add('playing');
+        currentCard = card;
+        showMini(title);
+        ytPlayer.loadVideoById(card.dataset.yt);
+
+        const data = await sbRpc('increment_play_count', { song_id: songId });
+        if (data != null) countEl.textContent = data;
+      } else {
+        card.classList.add('playing');
+        icon.innerHTML = '⏳';
+        currentCard = card;
+        const wait = setInterval(() => {
+          if (ytPlayer && ytPlayer.loadVideoById) {
+            clearInterval(wait);
+            if (card === currentCard) {
+              showMini(title);
+              ytPlayer.loadVideoById(card.dataset.yt);
+              sbRpc('increment_play_count', { song_id: songId }).then(d => { if (d != null) countEl.textContent = d; });
+            }
+          }
+        }, 300);
+      }
+    });
+  });
+
+  document.querySelectorAll('.member-card, .activity-card, .about-visual').forEach(el => {
+    el.style.opacity = 0;
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity .8s, transform .8s';
+    io.observe(el);
+  });
+
+  loadPlayCounts();
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@3/tsparticles.bundle.min.js"></script>
+<script>
+(async () => {
+  await tsParticles.load({ id: 'tsparticles', options: {
+    fpsLimit: 60,
+    particles: {
+      number: { value: 60, density: { enable: true } },
+      color: { value: ['#7ec8ff', '#4aa8e0', '#b8dfff'] },
+      shape: { type: 'circle' },
+      opacity: { value: 0.4, random: true },
+      size: { value: { min: 1, max: 4 }, random: true },
+      links: { enable: true, distance: 130, color: '#7ec8ff', opacity: 0.15, width: 1 },
+      move: { enable: true, speed: 0.4, direction: 'none', outModes: 'bounce' }
+    },
+    detectRetina: true,
+    interactivity: { events: { onHover: { enable: false } } }
+  }});
+})();
+</script>
+</body>
+</html>
